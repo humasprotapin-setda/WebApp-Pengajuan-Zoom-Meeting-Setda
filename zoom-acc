@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>E-ZOOM SETDA | Persiapan Sarpras Rapat</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --accent-blue: #2563eb;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* Improved Header / Navbar */
+        .navbar-custom {
+            background: var(--primary-navy);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .brand-text h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin: 0;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 16px;
+        }
+
+        /* Tab Navigation - Fixed & Fit */
+        .nav-pills {
+            background: white;
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .nav-pills .nav-link {
+            border-radius: 10px;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 10px 5px;
+            transition: 0.2s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-navy);
+            color: white;
+        }
+
+        .nav-pills .nav-link.admin-tab.active {
+            background-color: #ef4444;
+        }
+
+        /* Input Styles */
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Buttons */
+        .btn-custom {
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-navy);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary-custom:active {
+            transform: scale(0.98);
+        }
+
+        /* Status Badge */
+        .status-badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 380px) {
+            .brand-text h1 { font-size: 1rem; }
+            .nav-pills .nav-link { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-dark navbar-custom sticky-top mb-4">
+    <div class="container">
+        <div class="brand-container">
+            <div class="brand-logo">
+                <i class="bi bi-camera-video-fill fs-4"></i>
+            </div>
+            <div class="brand-text">
+                <h1>E-ZOOM SETDA</h1>
+                <p>Kabupaten Tapin</p>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+             <div class="bg-white bg-opacity-10 rounded-circle p-2" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                 <i class="bi bi-bell-fill text-info"></i>
+             </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <!-- Tab Switcher -->
+    <ul class="nav nav-pills nav-justified mb-4 shadow-sm" id="mainTab" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="pengajuan-tab" data-bs-toggle="pill" data-bs-target="#pengajuan" type="button">
+                <i class="bi bi-plus-lg me-1"></i> Form
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="riwayat-tab" data-bs-toggle="pill" data-bs-target="#riwayat" type="button">
+                <i class="bi bi-list-ul me-1"></i> Riwayat
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link admin-tab" id="admin-tab" data-bs-toggle="pill" data-bs-target="#admin" type="button">
+                <i class="bi bi-gear-fill me-1"></i> Admin
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="mainTabContent">
+        
+        <!-- SECTION 1: FORMULIR PENGAJUAN -->
+        <div class="tab-pane fade show active" id="pengajuan" role="tabpanel">
+            <div class="glass-card p-4">
+                <div class="mb-4">
+                    <h6 class="fw-bold text-dark mb-1">Pengajuan Baru</h6>
+                    <p class="text-muted small mb-0">Lengkapi data persiapan rapat virtual.</p>
+                </div>
+                
+                <form id="formPengajuan">
+                    <div class="mb-3">
+                        <label class="form-label">Unit Kerja Pelapor</label>
+                        <input type="text" class="form-control" id="unitKerja" placeholder="Bagian Umum / Prokopim" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Asal Instansi Pengundang</label>
+                        <select class="form-select" id="asalInstansi" required>
+                            <option value="" disabled selected>Pilih Instansi</option>
+                            <option>Kemendagri</option>
+                            <option>Kemenkeu</option>
+                            <option>Provinsi Kalsel</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Tanggal</label>
+                            <input type="date" class="form-control" id="tglRapat" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Jam (WITA)</label>
+                            <input type="time" class="form-control" id="jamRapat" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Link Zoom Meeting</label>
+                        <input type="url" class="form-control" id="linkZoom" placeholder="https://zoom.us/j/..." required>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Meeting ID</label>
+                            <input type="text" class="form-control" id="meetingId" placeholder="882 000 000">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Passcode</label>
+                            <input type="text" class="form-control" id="passcode" placeholder="123456">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Ketentuan Latar/Logo</label>
+                        <textarea class="form-control" id="ketentuan" rows="2" placeholder="Contoh: Virtual Background Setda Tapin"></textarea>
+                    </div>
+
+                    <button type="button" onclick="submitForm()" class="btn btn-primary-custom btn-custom w-100 shadow-sm">
+                        KIRIM PENGAJUAN <i class="bi bi-arrow-right-short fs-5 ms-1"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SECTION 2: RIWAYAT -->
+        <div class="tab-pane fade" id="riwayat" role="tabpanel">
+            <div id="riwayatContainer">
+                <!-- Card Siap -->
+                <div class="glass-card p-3 border-start border-success border-4 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-success-subtle text-success status-badge border border-success">SIAP</span>
+                        <small class="text-muted fw-bold">#2503</small>
+                    </div>
+                    <h6 class="fw-bold mb-1" style="font-size: 0.95rem;">Rapat Entry Meeting BPK RI</h6>
+                    <p class="small text-secondary mb-3"><i class="bi bi-clock me-1"></i> Hari ini | 09:00 WITA</p>
+                    <div class="d-grid">
+                        <button class="btn btn-sm btn-outline-primary py-2 fw-bold" style="font-size: 0.75rem;"><i class="bi bi-download me-1"></i> Unduh Virtual Background</button>
+                    </div>
+                </div>
+
+                <!-- Card Proses -->
+                <div class="glass-card p-3 border-start border-warning border-4 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-warning-subtle text-warning-emphasis status-badge border border-warning">PROSES</span>
+                        <small class="text-muted fw-bold">#2504</small>
+                    </div>
+                    <h6 class="fw-bold mb-1" style="font-size: 0.95rem;">Sosialisasi SIPD RI</h6>
+                    <p class="small text-secondary mb-0"><i class="bi bi-building me-1"></i> Kemendagri | 14:00 WITA</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: ADMIN DASHBOARD -->
+        <div class="tab-pane fade" id="admin" role="tabpanel">
+            <!-- Stats Small -->
+            <div class="row g-2 mb-4 text-center">
+                <div class="col-4">
+                    <div class="bg-white p-2 rounded-3 border">
+                        <div class="fw-bold h5 mb-0">08</div>
+                        <div class="text-muted" style="font-size: 0.6rem;">MASUK</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="bg-white p-2 rounded-3 border">
+                        <div class="fw-bold h5 mb-0">03</div>
+                        <div class="text-muted" style="font-size: 0.6rem;">PROSES</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="bg-white p-2 rounded-3 border">
+                        <div class="fw-bold h5 mb-0">42</div>
+                        <div class="text-muted" style="font-size: 0.6rem;">SELESAI</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0">Verifikasi Antrian</h6>
+                    <button class="btn btn-sm btn-outline-dark px-2" onclick="exportLaporan()">
+                        <i class="bi bi-file-earmark-arrow-down"></i>
+                    </button>
+                </div>
+                
+                <div class="p-3 bg-light rounded-3 mb-3">
+                    <div class="fw-bold text-primary mb-1">RAKOR INFLASI</div>
+                    <div class="small text-muted mb-3">Oleh: Bagian Ekonomi</div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-dark w-100 py-2" onclick="tampilVerifikasi()">UPDATE</button>
+                        <button onclick="kirimWhatsApp()" class="btn btn-sm btn-success w-100 py-2">WA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal Verifikasi -->
+<div class="modal fade" id="modalAdmin" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered mx-3">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-0 bg-light rounded-top-4 py-3">
+                <h6 class="modal-title fw-bold">Update Status Sarpras</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select border-primary fw-bold text-primary">
+                        <option>Diverifikasi</option>
+                        <option>Sedang Disiapkan</option>
+                        <option>SIAP DIGUNAKAN</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Aset Latar (.jpg/.png)</label>
+                    <input type="file" class="form-control">
+                </div>
+                <button class="btn btn-primary-custom w-100 btn-custom" data-bs-dismiss="modal">SIMPAN PERUBAHAN</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center py-4 mt-2 mb-5">
+    <p class="mb-1 text-secondary fw-bold" style="font-size: 0.75rem;">SUBBAG UMUM & KEPEGAWAIAN</p>
+    <p class="text-muted small">Sekretariat Daerah Tapin</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const modalAdmin = new bootstrap.Modal(document.getElementById('modalAdmin'));
+
+    function submitForm() {
+        const unit = document.getElementById('unitKerja').value;
+        if(!unit) {
+            alert('Silakan isi Unit Kerja!');
+            return;
+        }
+        alert('✅ Pengajuan Terkirim!');
+        document.getElementById('formPengajuan').reset();
+    }
+
+    function tampilVerifikasi() {
+        modalAdmin.show();
+    }
+
+    function kirimWhatsApp() {
+        const agenda = "RAKOR PENGENDALIAN INFLASI";
+        const instansi = "Mendagri";
+        const waktu = "Kamis, 26 Maret 2026 | 10:00 WITA";
+        const lokasi = "Ruang Rapat Aula Baru";
+        const zoomID = "882 5544 3321";
+        const passcode = "TAPIN2026";
+        const nomorWA = "628123456789";
+
+        const pesan = 
+            `*LAPORAN KESIAPAN SARANA PRASARANA ZOOM MEETING*%0A` +
+            `_Subbag Umum & Kepegawaian Setda Tapin_%0A%0A` +
+            `Melaporkan bahwa dukungan sarpras rapat telah *SIAP*:%0A%0A` +
+            `*Agenda:* ${agenda}%0A` +
+            `*Instansi:* ${instansi}%0A` +
+            `*Waktu:* ${waktu}%0A` +
+            `*Lokasi:* ${lokasi}%0A%0A` +
+            `*Detail Teknis:*%0A` +
+            `*Meeting ID:* \`${zoomID}\` %0A` +
+            `*Passcode:* \`${passcode}\` %0A%0A` +
+            `Fasilitas terpantau stabil. Tim IT standby di lokasi. %0A%0A` +
+            `_Terima kasih._`;
+
+        const url = `https://wa.me/${nomorWA}?text=${pesan}`;
+        window.open(url, '_blank');
+    }
+
+    function exportLaporan() {
+        alert('📊 Menyiapkan Rekap Bulanan...');
+    }
+</script>
+
+</body>
+</html>
